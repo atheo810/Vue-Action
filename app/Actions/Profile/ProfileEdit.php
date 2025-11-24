@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Actions\Profile;
+
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
+use Lorisleiva\Actions\Concerns\AsAction;
+
+class ProfileEdit
+{
+    use AsAction;
+
+    public function handle(Request $request): Response
+    {
+        return Inertia::render('Profile/Edit', [
+            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
+            'status' => session('status'),
+        ]);
+    }
+
+    public function asController(Request $request)
+    {
+        return $this->handle($request);
+    }
+}
